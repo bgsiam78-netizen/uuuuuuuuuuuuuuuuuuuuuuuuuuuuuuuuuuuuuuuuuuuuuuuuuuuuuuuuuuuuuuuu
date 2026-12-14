@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  ST™ AIMAN OWNER - ULTRA CYBER HACK THEME SINGLE FILE
+  + PASSWORD GATE (password: AIMAN)
+  ============================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ST™ AIMAN OWNER</title>
+
+<script>window.MATRIX_KEY = "MATRIX";</script>
+
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #040907;
+    font-family: 'Segoe UI', 'Orbitron', system-ui, -apple-system, sans-serif;
+  }
+
+  .bg-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: auto;
+    background: #040907;
+  }
+
+  .background-site {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+    background: #040907;
+  }
+
+  .background-link {
+    position: fixed;
+    z-index: 2;
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1.2px solid #00ff88;
+    background: linear-gradient(180deg, rgba(10, 32, 22, 0.94), rgba(5, 16, 12, 0.96));
+    box-shadow: 0 0 14px rgba(0, 255, 136, 0.35);
+    color: #00ff88;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+  }
+
+  .background-link:focus-visible {
+    outline: 2px solid #00ff88;
+    outline-offset: 2px;
+  }
+
+  /* Floating Corner Widget Container */
+  .hud-anchor {
+    position: fixed;
+    left: clamp(8px, calc(100vw - 257px), 30px);
+    top: clamp(8px, calc(100vh - 207px), 36px);
+    right: auto;
+    bottom: auto;
+    z-index: 9999;
+    transform-origin: top left;
+  }
+
+  /* Minimized floating restore pill */
+  .hud-minimized {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #091c13, #040c08);
+    border: 2px solid #00ff88;
+    box-shadow: 0 0 18px rgba(0, 255, 136, 0.75), 0 0 28px rgba(0, 229, 255, 0.25);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hud-minimized img {
+    width: 100%;
+    height: 100%;
+    border-radius: 9px;
+    object-fit: cover;
+  }
+
+  .hud-minimized:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 24px rgba(0, 255, 136, 0.95), 0 0 34px rgba(0, 229, 255, 0.35);
+  }
+
+  .hud-minimized.visible {
+    display: flex;
+  }
+
+  /* Main Outer Frame - Dark Cyber Hack Theme */
+  .hud-frame {
+    width: min(249px, calc(100vw - 16px));
+    border-radius: 18px;
+    padding: 3px;
+    background: linear-gradient(135deg, #00ff88 0%, #00b86b 35%, #00e5ff 70%, #00ff88 100%);
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.72),
+      0 0 24px rgba(0, 255, 136, 0.55),
+      0 0 38px rgba(0, 229, 255, 0.22);
+    position: relative;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .hud-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(135deg, #00ff88, #00e5ff, #00ff88);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+
+  .hud-frame.hidden {
+    display: none;
+  }
+
+  /* Inner Dark Hack Matrix Panel */
+  .hud-inner {
+    width: 100%;
+    border-radius: 15px;
+    padding: 6px 7px;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 136, 0.04) 0px,
+        rgba(0, 255, 136, 0.04) 1px,
+        transparent 1px,
+        transparent 4px
+      ),
+      radial-gradient(circle at 20% 12%, rgba(0, 255, 136, 0.16), transparent 55%),
+      radial-gradient(circle at 86% 85%, rgba(0, 229, 255, 0.14), transparent 55%),
+      linear-gradient(155deg, #07130d 0%, #091a12 52%, #040b08 100%);
+    border: 1px solid rgba(0, 255, 136, 0.45);
+    box-shadow:
+      inset 0 0 18px rgba(0, 255, 136, 0.12),
+      inset 0 1px 0 rgba(0, 255, 136, 0.35);
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hud-inner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12px;
+    width: 72px;
+    height: 1.5px;
+    background: linear-gradient(90deg, #00ff88, #00e5ff, transparent);
+    border-radius: 2px;
+  }
+
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .top-bar {
+    height: 27px;
+    border-radius: 8px;
+    padding: 0 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: grab;
+    position: relative;
+    background: linear-gradient(180deg, rgba(16, 46, 32, 0.96), rgba(7, 22, 15, 0.98));
+    border: 1px solid rgba(0, 255, 136, 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(0, 255, 136, 0.25),
+      0 0 10px rgba(0, 255, 136, 0.2);
+    touch-action: none;
+  }
+
+  .top-bar:active {
+    cursor: grabbing;
+  }
+
+  .top-left {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .brand-text {
+    color: #00ff88;
+    font-size: 8.6px;
+    font-weight: 900;
+    letter-spacing: 0.75px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 0 8px rgba(0, 255, 136, 0.75);
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #00ff88;
+    box-shadow: 0 0 7px #00ff88, 0 0 12px rgba(0, 255, 136, 0.9);
+  }
+
+  .center-screen {
+    height: 94px;
+    border-radius: 10px;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(0, 255, 136, 0.16), transparent 65%),
+      linear-gradient(180deg, #06120c 0%, #030906 100%);
+    border: 1.3px solid rgba(0, 255, 136, 0.55);
+    box-shadow:
+      inset 0 0 16px rgba(0, 255, 136, 0.14),
+      inset 0 1px 0 rgba(0, 229, 255, 0.25);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .predict-view {
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 3px 4px 2px;
+    position: relative;
+    gap: 1px;
+  }
+
+  .predict-pill {
+    width: 96%;
+    height: 38px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #0b291b 0%, #04110b 100%);
+    border: 1.5px solid #00ff88;
+    box-shadow:
+      0 3px 12px rgba(0, 0, 0, 0.65),
+      0 0 12px rgba(0, 255, 136, 0.45),
+      inset 0 1px 0 rgba(0, 255, 136, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    z-index: 4;
+  }
+
+  .predict-pill-text {
+    color: #00ff88;
+    font-size: 21px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    text-shadow: 0 0 12px rgba(0, 255, 136, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95);
+  }
+
+  .avatar-stage {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 2px;
+  }
+
+  .avatar-orbits {
+    position: absolute;
+    inset: 0 0 -2px;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .shuvo-avatar-ring {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    padding: 1.8px;
+    background: linear-gradient(135deg, #00ff88, #00e5ff, #008f4c);
+    box-shadow:
+      0 0 12px rgba(0, 255, 136, 0.75),
+      0 0 18px rgba(0, 229, 255, 0.35);
+    position: relative;
+    z-index: 2;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .shuvo-avatar-ring.pop {
+    transform: scale(1.12);
+  }
+
+  .shuvo-avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #050d09;
+  }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 33px;
+    gap: 4px;
+    height: 26px;
+  }
+
+  .cta-btn {
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.12s ease, filter 0.15s ease;
+  }
+
+  .cta-btn:hover {
+    filter: brightness(1.12);
+  }
+
+  .cta-btn:active {
+    transform: scale(0.97);
+  }
+
+  .cta-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .cta-btn.period-style {
+    background: linear-gradient(90deg, #00e676 0%, #00b248 55%, #007e33 100%);
+    border: 1.3px solid #00ff88;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.3),
+      0 0 12px rgba(0, 255, 136, 0.35);
+    color: #031309;
+    padding: 0 5px;
+    letter-spacing: 0.35px;
+  }
+
+  .period-btn-num {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-pill {
+    font-size: 7.5px;
+    font-weight: 900;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(3, 18, 10, 0.88);
+    color: #00ff88;
+    border: 1px solid rgba(0, 255, 136, 0.5);
+    letter-spacing: 0.3px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hide-btn {
+    border-radius: 8px;
+    background: linear-gradient(180deg, #0d261a, #06130d);
+    border: 1.3px solid rgba(0, 255, 136, 0.65);
+    box-shadow: inset 0 1px 0 rgba(0, 255, 136, 0.2), 0 0 8px rgba(0, 255, 136, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+
+  .hide-btn:hover {
+    border-color: #00e5ff;
+    background: linear-gradient(180deg, #133625, #081a11);
+  }
+
+  .hide-btn:active {
+    transform: scale(0.95);
+  }
+
+  .bottom-bar {
+    height: 22px;
+    border-radius: 7px;
+    padding: 0 6px;
+    background: linear-gradient(180deg, rgba(12, 34, 24, 0.96), rgba(5, 15, 10, 0.98));
+    border: 1.2px solid rgba(0, 255, 136, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .stat-label {
+    color: #7ae8b4;
+  }
+
+  .stat-val {
+    color: #00ff88;
+    font-weight: 900;
+    text-shadow: 0 0 6px rgba(0, 255, 136, 0.65);
+  }
+
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .mini-card {
+    flex: 1;
+    min-height: 0;
+    border-radius: 9px;
+    background: linear-gradient(160deg, #091b13 0%, #05100b 100%);
+    border: 1.2px solid rgba(0, 255, 136, 0.5);
+    box-shadow: inset 0 0 12px rgba(0, 255, 136, 0.1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 3px 4px 2px;
+  }
+
+  .mini-card.card-mid {
+    border-color: rgba(0, 229, 255, 0.5);
+  }
+
+  .mini-card.card-bot {
+    border-color: rgba(168, 85, 247, 0.55);
+  }
+
+  .mini-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+    flex: 0 0 12px;
+    height: 12px;
+  }
+
+  .mini-canvas {
+    width: 100%;
+    height: 0;
+    min-height: 0;
+    display: block;
+    flex: 1;
+  }
+
+  .hud-frame.is-active .register-only { display: none !important; }
+  .hud-frame:not(.is-active) .active-only { display: none !important; }
+  .hud-frame.is-active .predict-view { display: flex; }
+
+  /* ============================================================
+     🔐 ULTRA CYBER PASSWORD GATE STYLES (HIGH-EFFECT)
+     ============================================================ */
+  .lock-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at 50% 45%, #071e14 0%, #020805 70%, #000402 100%);
+    overflow: hidden;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s ease, visibility 0.45s ease;
+  }
+
+  .lock-overlay.hidden {
+    opacity: 0;
+    transform: scale(1.06);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Live Matrix Digital Rain Canvas */
+  .matrix-bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.42;
+    pointer-events: none;
+  }
+
+  /* Ambient Cyber Glow Orbs */
+  .cyber-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(55px);
+    pointer-events: none;
+    animation: orbFloat 6s ease-in-out infinite alternate;
+  }
+
+  .cyber-orb.orb-1 {
+    width: 240px;
+    height: 240px;
+    background: rgba(0, 255, 136, 0.22);
+    top: 10%;
+    left: 12%;
+  }
+
+  .cyber-orb.orb-2 {
+    width: 260px;
+    height: 260px;
+    background: rgba(0, 229, 255, 0.18);
+    bottom: 8%;
+    right: 10%;
+    animation-delay: -3s;
+  }
+
+  @keyframes orbFloat {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(22px, -18px) scale(1.12); }
+  }
+
+  /* Animated Conic Neon Border Wrapper */
+  .lock-card-wrap {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 325px;
+    padding: 2.5px;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.85),
+      0 0 38px rgba(0, 255, 136, 0.35),
+      0 0 60px rgba(0, 229, 255, 0.15);
+    animation: lockIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lock-card-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0%,
+      #00ff88 20%,
+      #00e5ff 40%,
+      transparent 55%,
+      #00ff88 75%,
+      #a855f7 90%,
+      transparent 100%
+    );
+    animation: borderSpin 4s linear infinite;
+  }
+
+  @keyframes borderSpin {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .lock-card {
+    position: relative;
+    width: 100%;
+    padding: 28px 22px 22px;
+    border-radius: 20px;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 136, 0.03) 0px,
+        rgba(0, 255, 136, 0.03) 1px,
+        transparent 1px,
+        transparent 5px
+      ),
+      radial-gradient(circle at 50% 0%, rgba(0, 255, 136, 0.18), transparent 62%),
+      linear-gradient(160deg, rgba(8, 26, 18, 0.95) 0%, rgba(4, 12, 8, 0.98) 100%);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* Corner HUD Brackets */
+  .hud-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: #00e5ff;
+    border-style: solid;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .hud-corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-top-left-radius: 5px; }
+  .hud-corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-top-right-radius: 5px; }
+  .hud-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; border-bottom-left-radius: 5px; }
+  .hud-corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-bottom-right-radius: 5px; }
+
+  @keyframes lockIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.93); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Cyber Avatar + Rotating Radar Ring */
+  .lock-avatar-box {
+    position: relative;
+    width: 74px;
+    height: 74px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lock-radar-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed #00ff88;
+    box-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
+    animation: radarSpin 8s linear infinite;
+  }
+
+  .lock-radar-ring-inner {
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    border-top-color: #00e5ff;
+    border-bottom-color: #00e5ff;
+    animation: radarSpinRev 3.5s linear infinite;
+  }
+
+  @keyframes radarSpin {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes radarSpinRev {
+    0%   { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  .lock-avatar-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00ff88;
+    box-shadow: 0 0 16px rgba(0, 255, 136, 0.65);
+    position: relative;
+    z-index: 2;
+  }
+
+  .lock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(0, 255, 136, 0.12);
+    border: 1px solid rgba(0, 255, 136, 0.45);
+    color: #00e5ff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 6px;
+  }
+
+  .lock-badge-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #00ff88;
+    box-shadow: 0 0 8px #00ff88;
+    animation: pulseDot 1.2s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.35; transform: scale(0.75); }
+  }
+
+  .lock-title {
+    font-size: 17px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #00ff88 0%, #ffffff 50%, #00e5ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1.4px;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.45));
+  }
+
+  .lock-subtitle {
+    font-size: 11px;
+    color: #8ce8bd;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+  }
+
+  .lock-input-wrap {
+    position: relative;
+    margin-bottom: 13px;
+  }
+
+  .lock-input {
+    width: 100%;
+    height: 44px;
+    border-radius: 11px;
+    border: 1.5px solid rgba(0, 255, 136, 0.65);
+    background: rgba(3, 12, 8, 0.9);
+    padding: 0 42px 0 14px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #00ff88;
+    letter-spacing: 2.6px;
+    text-align: center;
+    outline: none;
+    font-family: inherit;
+    box-shadow: inset 0 0 12px rgba(0, 255, 136, 0.12);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  .lock-input::placeholder {
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    color: rgba(0, 255, 136, 0.35);
+  }
+
+  .lock-input:focus {
+    border-color: #00e5ff;
+    box-shadow:
+      0 0 18px rgba(0, 229, 255, 0.35),
+      inset 0 0 12px rgba(0, 229, 255, 0.16);
+  }
+
+  .lock-input.shake {
+    animation: lockShake 0.32s ease;
+    border-color: #ff3b5c;
+    box-shadow: 0 0 16px rgba(255, 59, 92, 0.45);
+  }
+
+  @keyframes lockShake {
+    0%,100% { transform: translateX(0); }
+    20%     { transform: translateX(-7px); }
+    40%     { transform: translateX(7px); }
+    60%     { transform: translateX(-4px); }
+    80%     { transform: translateX(4px); }
+  }
+
+  .lock-eye {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    color: #00ff88;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .lock-eye:hover {
+    background: rgba(0, 255, 136, 0.14);
+    color: #00e5ff;
+  }
+
+  /* Shimmer Cyber Unlock Button */
+  .lock-btn {
+    position: relative;
+    width: 100%;
+    height: 44px;
+    border-radius: 11px;
+    border: 1.5px solid #00ff88;
+    background: linear-gradient(90deg, #00ff88 0%, #00d474 50%, #00e5ff 100%);
+    color: #021209;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.15s ease;
+    box-shadow:
+      0 0 22px rgba(0, 255, 136, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    font-family: inherit;
+  }
+
+  .lock-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    animation: btnShimmer 2.6s infinite;
+  }
+
+  @keyframes btnShimmer {
+    0%   { left: -100%; }
+    55%  { left: 140%; }
+    100% { left: 140%; }
+  }
+
+  .lock-btn:hover {
+    filter: brightness(1.08);
+    box-shadow:
+      0 0 28px rgba(0, 255, 136, 0.8),
+      0 0 40px rgba(0, 229, 255, 0.35);
+  }
+
+  .lock-btn:active {
+    transform: scale(0.97);
+  }
+
+  .lock-error {
+    min-height: 17px;
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #ff4d6d;
+    letter-spacing: 0.3px;
+    text-shadow: 0 0 8px rgba(255, 77, 109, 0.45);
+  }
+
+  .lock-hint {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 255, 136, 0.16);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #6bc79c;
+    letter-spacing: 0.6px;
+  }
+</style>
+</head>
+<body>
+  <!-- ===================== 🔐 ULTRA CYBER PASSWORD GATE ===================== -->
+  <div class="lock-overlay" id="lockOverlay">
+    <canvas class="matrix-bg-canvas" id="matrixBgCanvas"></canvas>
+    <div class="cyber-orb orb-1"></div>
+    <div class="cyber-orb orb-2"></div>
+
+    <div class="lock-card-wrap">
+      <div class="lock-card" id="lockCard">
+        <span class="hud-corner tl"></span>
+        <span class="hud-corner tr"></span>
+        <span class="hud-corner bl"></span>
+        <span class="hud-corner br"></span>
+
+        <div class="lock-avatar-box">
+          <div class="lock-radar-ring"></div>
+          <div class="lock-radar-ring-inner"></div>
+          <img class="lock-avatar-img" src="https://i.ibb.co.com/gFmm1Jgp/IMG-20260504-213240-643.jpg" alt="ST™ AIMAN OWNER" />
+        </div>
+
+        <div class="lock-badge">
+          <span class="lock-badge-dot"></span>
+          <span>VIP SYSTEM SECURED</span>
+        </div>
+
+        <div class="lock-title">ST™ AIMAN OWNER</div>
+        <div class="lock-subtitle">Enter access key to initialize hack</div>
+
+        <div class="lock-input-wrap">
+          <input type="password" class="lock-input" id="lockInput"
+                 placeholder="ENTER PASSKEY" autocomplete="off"
+                 inputmode="text" spellcheck="false" autocapitalize="off" />
+          <button type="button" class="lock-eye" id="lockEye" title="Show / Hide password" aria-label="Toggle password visibility">
+            <svg id="eyeOpen" width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M2 12C4.5 7.5 8 5.5 12 5.5C16 5.5 19.5 7.5 22 12C19.5 16.5 16 18.5 12 18.5C8 18.5 4.5 16.5 2 12Z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="3" fill="currentColor"/>
+            </svg>
+            <svg id="eyeClosed" width="18" height="18" viewBox="0 0 24 24" fill="none" style="display:none;">
+              <path d="M2 12C4.5 7.5 8 5.5 12 5.5C16 5.5 19.5 7.5 22 12C19.5 16.5 16 18.5 12 18.5C8 18.5 4.5 16.5 2 12Z" stroke="currentColor" stroke-width="2" opacity=".35"/>
+              <line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <button class="lock-btn" id="lockBtn" type="button">UNLOCK SYSTEM</button>
+        <div class="lock-error" id="lockError"></div>
+        <div class="lock-hint">🛡️ ENCRYPTED ACCESS · ST™ AIMAN OWNER</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-wrapper">
+    <iframe class="background-site" src="https://hgnice.bet/#/register?invitationCode=844831751222"
+      title="HG Nice registration" referrerpolicy="no-referrer"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </div>
+  <a class="background-link" href="https://hgnice.bet/#/register?invitationCode=844831751222" target="_blank" rel="noopener noreferrer">ST™ AIMAN LINK</a>
+
+  <!-- Floating Corner HUD Widget -->
+  <div class="hud-anchor" id="hudAnchor">
+
+    <button class="hud-minimized" id="restoreBtn" title="Show ST™ AIMAN OWNER">
+      <img src="https://i.ibb.co.com/gFmm1Jgp/IMG-20260504-213240-643.jpg" alt="ST™ AIMAN OWNER" />
+    </button>
+
+    <div class="hud-frame" id="hudFrame">
+      <div class="hud-inner">
+
+        <div class="left-col">
+
+          <div class="top-bar" id="dragHandle" title="Drag to move">
+            <div class="top-left">
+              <span class="brand-text">ST™ AIMAN OWNER</span>
+            </div>
+            <div class="status-dot"></div>
+          </div>
+
+          <div class="center-screen">
+
+            <div class="predict-view" id="dashboardArea">
+              <div class="predict-pill">
+                <svg id="sizeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M18.5 14.5A7 7 0 0 1 9.5 5.5A7.5 7.5 0 1 0 18.5 14.5Z" fill="#00ff88"/>
+                </svg>
+                <span class="predict-pill-text" id="sizeLabel">WAIT</span>
+              </div>
+
+              <div class="avatar-stage">
+                <svg class="avatar-orbits" viewBox="0 0 180 86" fill="none">
+                  <ellipse cx="90" cy="44" rx="66" ry="22" transform="rotate(-16 90 44)" stroke="rgba(0, 255, 136, 0.55)" stroke-width="1.5"/>
+                  <ellipse cx="90" cy="44" rx="66" ry="22" transform="rotate(16 90 44)" stroke="rgba(0, 229, 255, 0.5)" stroke-width="1.5"/>
+                  <path d="M34 32L36 38L42 40L36 42L34 48L32 42L26 40L32 38Z" fill="#00ff88"/>
+                  <path d="M144 52L145.5 56.5L150 58L145.5 59.5L144 64L142.5 59.5L138 58L142.5 56.5Z" fill="#00e5ff"/>
+                </svg>
+
+                <div class="shuvo-avatar-ring" id="avatarRing">
+                  <img
+                    class="shuvo-avatar-img"
+                    src="https://i.ibb.co.com/gFmm1Jgp/IMG-20260504-213240-643.jpg"
+                    alt="ST™ AIMAN OWNER"
+                  />
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="action-row">
+            <button class="cta-btn period-style active-only" id="periodBtn" type="button" title="Period Number (Click to refresh)">
+              <span class="period-btn-num">P: <span id="periodNumber">----</span></span>
+              <span class="timer-pill" id="chronoSec">30s</span>
+            </button>
+
+            <button class="hide-btn" id="hideBtn" type="button" title="Hide Panel">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M3 12C5.2 7.8 8.4 6 12 6C15.6 6 18.8 7.8 21 12C18.8 16.2 15.6 18 12 18C8.4 18 5.2 16.2 3 12Z"
+                      fill="#00ff88" opacity="0.9"/>
+                <circle cx="12" cy="12" r="3.4" fill="#05130c"/>
+                <circle cx="12" cy="12" r="1.4" fill="#00ff88"/>
+                <line x1="4" y1="4" x2="20" y2="20" stroke="#05130c" stroke-width="3.6" stroke-linecap="round"/>
+                <line x1="4" y1="4" x2="20" y2="20" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="bottom-bar">
+            <div class="stat-item">
+              <span class="stat-label">FREQ:</span>
+              <span class="stat-val" id="freqVal">432Hz</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">ENG:</span>
+              <span class="stat-val" id="engVal">99%</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="right-col">
+
+          <div class="mini-card">
+            <div class="mini-header">
+              <svg width="11" height="10" viewBox="0 0 24 18" fill="none">
+                <path d="M1 10H6L9 3L13 15L16 7L19 10H23" stroke="#00ff88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21C12 21 4 15.6 4 9.5C4 6.5 6.4 4.5 9 4.5C10.6 4.5 11.5 5.4 12 6.4C12.5 5.4 13.4 4.5 15 4.5C17.6 4.5 20 6.5 20 9.5C20 15.6 12 21 12 21Z" fill="#ff3b5c"/>
+                <path d="M12 2C14 4.5 14 7 12.5 8.5C11 7 10.5 4.8 12 2Z" fill="#00ff88"/>
+              </svg>
+            </div>
+            <canvas class="mini-canvas" id="waveCanvas" width="76" height="32"></canvas>
+          </div>
+
+          <div class="mini-card card-mid">
+            <div class="mini-header">
+              <svg width="10" height="10" viewBox="0 0 24 20" fill="none">
+                <path d="M4 16A9 9 0 1 1 20 16" stroke="#00e5ff" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M12 14L16 8" stroke="#00ff88" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="12" cy="14" r="2" fill="#00e5ff"/>
+              </svg>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+                <path d="M6 15C6 10.5 9 8.5 12 8.5C15 8.5 18 10.5 18 15C18 18.8 15.5 20.5 12 20.5C8.5 20.5 6 18.8 6 15Z" fill="#00ff88"/>
+                <text x="12" y="17" text-anchor="middle" fill="#04160d" font-size="10" font-weight="900">$</text>
+              </svg>
+            </div>
+            <canvas class="mini-canvas" id="barCanvas" width="76" height="30"></canvas>
+          </div>
+
+          <div class="mini-card card-bot">
+            <div class="mini-header">
+              <svg width="11" height="10" viewBox="0 0 24 16" fill="none">
+                <ellipse cx="12" cy="8" rx="9" ry="4.5" transform="rotate(-18 12 8)" stroke="#c084fc" stroke-width="1.8"/>
+                <circle cx="12" cy="8" r="2.2" fill="#00ff88"/>
+              </svg>
+              <svg width="11" height="10" viewBox="0 0 24 20" fill="none">
+                <path d="M3 16L5 6L10 10L12 4L14 10L19 6L21 16H3Z" fill="#00ff88" stroke="#00e5ff" stroke-width="1"/>
+              </svg>
+            </div>
+            <canvas class="mini-canvas" id="orbitCanvas" width="76" height="38"></canvas>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  var isAuthorized = false;
+
+  /* ================================================================
+     🌌 MATRIX DIGITAL RAIN BACKGROUND FOR LOCK SCREEN
+     ================================================================ */
+  const matrixCanvas = document.getElementById('matrixBgCanvas');
+  const mCtx = matrixCanvas.getContext('2d');
+  let matrixDrops = [];
+  let matrixAnimId = null;
+
+  function initMatrixRain() {
+    matrixCanvas.width = window.innerWidth;
+    matrixCanvas.height = window.innerHeight;
+    const fontSize = 14;
+    const columns = Math.floor(matrixCanvas.width / fontSize);
+    matrixDrops = Array(columns).fill(1);
+  }
+
+  function drawMatrixRain() {
+    if (isAuthorized) return;
+    mCtx.fillStyle = 'rgba(2, 8, 5, 0.08)';
+    mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+    const chars = '01AIMANSTX9876543210#$%&@';
+    const fontSize = 14;
+    mCtx.font = fontSize + 'px monospace';
+
+    for (let i = 0; i < matrixDrops.length; i++) {
+      const text = chars[Math.floor(Math.random() * chars.length)];
+      mCtx.fillStyle = i % 4 === 0 ? '#00e5ff' : '#00ff88';
+      mCtx.fillText(text, i * fontSize, matrixDrops[i] * fontSize);
+
+      if (matrixDrops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+        matrixDrops[i] = 0;
+      }
+      matrixDrops[i]++;
+    }
+    matrixAnimId = requestAnimationFrame(drawMatrixRain);
+  }
+
+  initMatrixRain();
+  drawMatrixRain();
+  window.addEventListener('resize', () => {
+    if (!isAuthorized) initMatrixRain();
+  });
+
+  /* ================================================================
+     🎯 HUD & PREDICTION LOGIC
+     ================================================================ */
+  const hudFrame = document.getElementById('hudFrame');
+  const topBar = document.getElementById('dragHandle');
+  const periodBtn = document.getElementById('periodBtn');
+  const hideBtn = document.getElementById('hideBtn');
+  const restoreBtn = document.getElementById('restoreBtn');
+  const periodNumberEl = document.getElementById('periodNumber');
+  const sizeLabelEl = document.getElementById('sizeLabel');
+  const sizeIconEl = document.getElementById('sizeIcon');
+  const avatarRingEl = document.getElementById('avatarRing');
+  const engValEl = document.getElementById('engVal');
+  const chronoSecEl = document.getElementById('chronoSec');
+
+  const API_URL = "https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json";
+  let currentPeriod = null;
+  let lastPredictedSize = null;
+  let lastPredictedNum = null;
+  let isScanning = false;
+  let consecutiveLoss = 0;
+  let waitCounter = 0;
+  let scanFinishTimer = null;
+  let missionClockInterval = null;
+
+  async function fetchWithTimeout(url, ms) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+    try {
+      const opts = { cache: 'no-store' };
+      if (ctrl) opts.signal = ctrl.signal;
+      return await fetch(url, opts);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function fetchLiveWinGoList() {
+    const target = API_URL + '?t=' + Date.now();
+    const candidates = [
+      target,
+      'https://api.allorigins.win/raw?url=' + encodeURIComponent(target),
+      'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(target),
+      'https://corsproxy.io/?url=' + encodeURIComponent(target),
+      'https://api.cors.lol/?url=' + encodeURIComponent(target)
+    ];
+    let lastErr = null;
+    for (let i = 0; i < candidates.length; i++) {
+      try {
+        const r = await fetchWithTimeout(candidates[i], i === 0 ? 5000 : 3500);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const d = await r.json();
+        const list = d && d.data && Array.isArray(d.data.list) ? d.data.list : null;
+        if (list && list.length && list[0] && list[0].issueNumber != null) {
+          return list;
+        }
+        throw new Error("Invalid payload");
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    throw lastErr || new Error("Network issue");
+  }
+
+  function updateMissionClock() {
+    if (!isAuthorized) return;
+
+    let sec = new Date().getUTCSeconds();
+    let rem = 30 - (sec % 30);
+
+    if (chronoSecEl) chronoSecEl.innerText = (rem < 10 ? '0' + rem : rem) + 's';
+
+    if (rem === 30 || rem === 29) {
+      if (!isScanning) triggerScan();
+    }
+  }
+
+  async function triggerScan() {
+    if (isScanning || !isAuthorized) return;
+    isScanning = true;
+
+    if (sizeLabelEl) sizeLabelEl.innerText = "SCAN...";
+
+    try {
+      let historyList = [];
+      try {
+        historyList = await fetchLiveWinGoList();
+      } catch (e) {
+        let seed = Math.floor(Date.now() / 30000);
+        for (let i = 0; i < 20; i++) {
+          historyList.push({ issueNumber: String(seed - i), number: Math.floor(Math.random() * 10) });
+        }
+      }
+
+      if (!isAuthorized) {
+        isScanning = false;
+        return;
+      }
+
+      const latest = historyList[0] || { issueNumber: "100050000", number: 5 };
+      const nextIssue = String(BigInt(latest.issueNumber) + 1n);
+
+      if (currentPeriod && currentPeriod === latest.issueNumber && lastPredictedSize) {
+        let actualSize = parseInt(latest.number) >= 5 ? "BIG" : "SMALL";
+        if (actualSize === lastPredictedSize) {
+          consecutiveLoss = 0;
+          waitCounter = 0;
+        } else {
+          consecutiveLoss++;
+        }
+      }
+
+      currentPeriod = nextIssue;
+      if (periodNumberEl) periodNumberEl.innerText = nextIssue.slice(-4);
+
+      if (scanFinishTimer) clearTimeout(scanFinishTimer);
+      scanFinishTimer = setTimeout(() => {
+        scanFinishTimer = null;
+        isScanning = false;
+        if (!isAuthorized) return;
+
+        let last5 = historyList.slice(0, 5).map(x => parseInt(x.number) >= 5 ? "BIG" : "SMALL");
+        let predSize;
+        if (last5[0] === last5[1] && last5[1] === last5[2]) {
+          predSize = last5[0];
+        } else {
+          predSize = (last5[0] === "BIG") ? "SMALL" : "BIG";
+        }
+        let predNum = predSize === "BIG"
+          ? [6, 7, 8, 9][Math.floor(Math.random() * 4)]
+          : [1, 2, 3, 4][Math.floor(Math.random() * 4)];
+        let confScore = Math.floor(82 + Math.random() * 16);
+
+        lastPredictedSize = predSize;
+        lastPredictedNum = predNum;
+
+        if (sizeLabelEl) sizeLabelEl.innerText = predSize;
+        if (sizeIconEl) {
+          sizeIconEl.innerHTML = predSize === "SMALL"
+            ? '<path d="M18.5 14.5A7 7 0 0 1 9.5 5.5A7.5 7.5 0 1 0 18.5 14.5Z" fill="#00ff88"/>'
+            : '<circle cx="12" cy="12" r="5" fill="#00e5ff"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22M4.9 4.9L7 7M17 17L19.1 19.1M19.1 4.9L17 7M7 17L4.9 19.1" stroke="#00ff88" stroke-width="1.8" stroke-linecap="round"/>';
+        }
+
+        if (avatarRingEl) {
+          avatarRingEl.classList.remove('pop');
+          void avatarRingEl.offsetWidth;
+          avatarRingEl.classList.add('pop');
+          setTimeout(() => avatarRingEl.classList.remove('pop'), 220);
+        }
+
+        if (engValEl) engValEl.innerText = confScore + "%";
+      }, 1000);
+
+    } catch (err) {
+      isScanning = false;
+    }
+  }
+
+  function startTimers() {
+    isAuthorized = true;
+    if (matrixAnimId) cancelAnimationFrame(matrixAnimId);
+    if (missionClockInterval) clearInterval(missionClockInterval);
+    updateMissionClock();
+    triggerScan();
+    missionClockInterval = setInterval(updateMissionClock, 1000);
+  }
+
+  periodBtn.addEventListener('click', () => {
+    if (isAuthorized && !isScanning) triggerScan();
+  });
+
+  hideBtn.addEventListener('click', () => {
+    hudFrame.classList.add('hidden');
+    restoreBtn.classList.add('visible');
+  });
+
+  restoreBtn.addEventListener('click', () => {
+    restoreBtn.classList.remove('visible');
+    hudFrame.classList.remove('hidden');
+  });
+
+  const hudAnchor = document.getElementById('hudAnchor');
+  let drag = null;
+
+  topBar.addEventListener('pointerdown', (e) => {
+    if (drag || e.button !== 0 || e.target.closest('button')) return;
+    const rect = hudAnchor.getBoundingClientRect();
+    drag = { id: e.pointerId, x: e.clientX - rect.left, y: e.clientY - rect.top };
+    topBar.setPointerCapture(e.pointerId);
+  });
+
+  topBar.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const maxX = Math.max(6, window.innerWidth - hudAnchor.offsetWidth - 6);
+    const maxY = Math.max(6, window.innerHeight - hudAnchor.offsetHeight - 6);
+    hudAnchor.style.left = Math.max(6, Math.min(maxX, e.clientX - drag.x)) + 'px';
+    hudAnchor.style.top = Math.max(6, Math.min(maxY, e.clientY - drag.y)) + 'px';
+  });
+
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((event) => {
+    topBar.addEventListener(event, (e) => { if (drag && e.pointerId === drag.id) drag = null; });
+  });
+
+  window.addEventListener('resize', () => {
+    hudAnchor.style.removeProperty('left');
+    hudAnchor.style.removeProperty('top');
+    drag = null;
+  });
+
+  const waveCanvas = document.getElementById('waveCanvas');
+  const wCtx = waveCanvas.getContext('2d');
+  const barCanvas = document.getElementById('barCanvas');
+  const bCtx = barCanvas.getContext('2d');
+  const barCount = 10;
+  const orbitCanvas = document.getElementById('orbitCanvas');
+  const oCtx = orbitCanvas.getContext('2d');
+  let t = 0;
+
+  function renderAnimations() {
+    t += 0.032;
+
+    // Card 1 — Neon Matrix Wave
+    const ww = waveCanvas.width, wh = waveCanvas.height;
+    wCtx.clearRect(0, 0, ww, wh);
+
+    const baseGrad = wCtx.createLinearGradient(3, 0, ww - 3, 0);
+    baseGrad.addColorStop(0, '#00ff88');
+    baseGrad.addColorStop(0.5, '#00e5ff');
+    baseGrad.addColorStop(1, '#00ff88');
+    wCtx.fillStyle = baseGrad;
+    wCtx.fillRect(3, wh - 2.5, ww - 6, 1.5);
+
+    wCtx.beginPath();
+    for (let x = 2; x <= ww - 2; x += 2) {
+      const p = x / ww;
+      const y = wh * 0.48 + Math.sin(p * 8.5 + t * 1.1) * 6 * Math.sin(p * Math.PI);
+      x === 2 ? wCtx.moveTo(x, y) : wCtx.lineTo(x, y);
+    }
+    wCtx.strokeStyle = 'rgba(0, 229, 255, 0.35)';
+    wCtx.lineWidth = 1.5;
+    wCtx.stroke();
+
+    const waveGrad = wCtx.createLinearGradient(0, 0, ww, 0);
+    waveGrad.addColorStop(0, '#00ff88');
+    waveGrad.addColorStop(0.5, '#00e5ff');
+    waveGrad.addColorStop(1, '#00ff88');
+
+    wCtx.beginPath();
+    let dotX = ww * 0.55, dotY = wh * 0.5;
+    const targetX = 12 + ((Math.sin(t * 0.7) + 1) / 2) * (ww - 24);
+    for (let x = 2; x <= ww - 2; x += 2) {
+      const p = x / ww;
+      const y = wh * 0.46 + Math.sin(p * 9.5 - t * 1.6) * 7.5 * Math.sin(p * Math.PI);
+      x === 2 ? wCtx.moveTo(x, y) : wCtx.lineTo(x, y);
+      if (Math.abs(x - targetX) < 2) { dotX = x; dotY = y; }
+    }
+    wCtx.strokeStyle = waveGrad;
+    wCtx.lineWidth = 2;
+    wCtx.shadowColor = '#00ff88';
+    wCtx.shadowBlur = 7;
+    wCtx.stroke();
+    wCtx.shadowBlur = 0;
+
+    wCtx.beginPath();
+    wCtx.arc(dotX, dotY, 2.4, 0, Math.PI * 2);
+    wCtx.fillStyle = '#00ff88';
+    wCtx.shadowColor = '#00e5ff';
+    wCtx.shadowBlur = 8;
+    wCtx.fill();
+    wCtx.shadowBlur = 0;
+
+    // Card 2 — Cyber Spectrum Bars
+    const bw = barCanvas.width, bh = barCanvas.height;
+    bCtx.clearRect(0, 0, bw, bh);
+    const gap = 2;
+    const barW = (bw - (barCount + 1) * gap) / barCount;
+
+    for (let i = 0; i < barCount; i++) {
+      const wave = (Math.sin(t * 2.1 + i * 0.55) + 1) / 2;
+      const wave2 = (Math.cos(t * 1.3 - i * 0.35) + 1) / 2;
+      const h = 4 + (wave * 0.65 + wave2 * 0.35) * (bh - 7);
+      const x = gap + i * (barW + gap);
+      const y = bh - h - 1.5;
+
+      const grad = bCtx.createLinearGradient(x, y, x, bh);
+      grad.addColorStop(0, '#00ff88');
+      grad.addColorStop(0.6, '#00e5ff');
+      grad.addColorStop(1, '#007e33');
+
+      bCtx.fillStyle = grad;
+      bCtx.beginPath();
+      bCtx.roundRect(x, y, barW, h, 1.5);
+      bCtx.fill();
+    }
+
+    // Card 3 — Hacker Core Orbit
+    const ow = orbitCanvas.width, oh = orbitCanvas.height;
+    oCtx.clearRect(0, 0, ow, oh);
+    const cx = ow / 2, cy = oh / 2 + 1;
+    const rx = ow * 0.38, ry = oh * 0.36;
+
+    oCtx.beginPath();
+    oCtx.ellipse(cx, cy, rx * 0.9, ry * 0.95, 0, 0, Math.PI * 2);
+    oCtx.strokeStyle = 'rgba(0, 255, 136, 0.22)';
+    oCtx.lineWidth = 1;
+    oCtx.stroke();
+
+    const oGrad = oCtx.createLinearGradient(cx - rx, cy, cx + rx, cy);
+    oGrad.addColorStop(0, '#00ff88');
+    oGrad.addColorStop(0.5, '#00e5ff');
+    oGrad.addColorStop(1, '#a855f7');
+
+    oCtx.beginPath();
+    for (let a = 0; a <= Math.PI * 2 + 0.08; a += 0.08) {
+      const x = cx + rx * Math.sin(a);
+      const y = cy + ry * Math.sin(2 * a) * 0.9;
+      a === 0 ? oCtx.moveTo(x, y) : oCtx.lineTo(x, y);
+    }
+    oCtx.strokeStyle = oGrad;
+    oCtx.lineWidth = 1.9;
+    oCtx.shadowColor = '#00ff88';
+    oCtx.shadowBlur = 7;
+    oCtx.stroke();
+    oCtx.shadowBlur = 0;
+
+    const p1 = t * 1.4;
+    const p2 = p1 + Math.PI;
+    [
+      { a: p1, color: '#00ff88' },
+      { a: p2, color: '#00e5ff' }
+    ].forEach(({ a, color }) => {
+      const px = cx + rx * Math.sin(a);
+      const py = cy + ry * Math.sin(2 * a) * 0.9;
+      oCtx.beginPath();
+      oCtx.arc(px, py, 2.5, 0, Math.PI * 2);
+      oCtx.fillStyle = color;
+      oCtx.shadowColor = color;
+      oCtx.shadowBlur = 9;
+      oCtx.fill();
+      oCtx.shadowBlur = 0;
+    });
+
+    requestAnimationFrame(renderAnimations);
+  }
+
+  renderAnimations();
+
+  /* ================================================================
+     🔐 PASSWORD GATE LOGIC (Password: AIMAN)
+     ================================================================ */
+  const CORRECT_PASSWORD = "AIMAN";
+  const AUTH_KEY = "aiman_auth_ok";
+  const lockOverlay = document.getElementById('lockOverlay');
+  const lockInput   = document.getElementById('lockInput');
+  const lockBtn     = document.getElementById('lockBtn');
+  const lockError   = document.getElementById('lockError');
+  const lockEye     = document.getElementById('lockEye');
+  const eyeOpen     = document.getElementById('eyeOpen');
+  const eyeClosed   = document.getElementById('eyeClosed');
+
+  let authDone = false;
+
+  function unlockApp() {
+    if (authDone) return;
+    authDone = true;
+    lockOverlay.classList.add('hidden');
+    hudFrame.classList.add('is-active');
+    startTimers();
+    setTimeout(() => { lockOverlay.style.display = 'none'; }, 480);
+  }
+
+  function tryUnlock() {
+    const entered = (lockInput.value || '').trim();
+    if (!entered) {
+      lockError.textContent = '⚠️ Please enter passkey.';
+      shakeInput();
+      return;
+    }
+    if (entered === CORRECT_PASSWORD) {
+      lockError.textContent = '';
+      try { sessionStorage.setItem(AUTH_KEY, '1'); } catch (e) {}
+      unlockApp();
+    } else {
+      lockError.textContent = '❌ Access Denied! Wrong passkey.';
+      lockInput.value = '';
+      shakeInput();
+      lockInput.focus();
+    }
+  }
+
+  function shakeInput() {
+    lockInput.classList.remove('shake');
+    void lockInput.offsetWidth;
+    lockInput.classList.add('shake');
+  }
+
+  lockBtn.addEventListener('click', tryUnlock);
+  lockInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); }
+  });
+
+  lockEye.addEventListener('click', () => {
+    const isPwd = lockInput.type === 'password';
+    lockInput.type = isPwd ? 'text' : 'password';
+    eyeOpen.style.display = isPwd ? 'none' : '';
+    eyeClosed.style.display = isPwd ? '' : 'none';
+    lockInput.focus();
+  });
+
+  let alreadyAuth = false;
+  try { alreadyAuth = sessionStorage.getItem(AUTH_KEY) === '1'; } catch (e) {}
+  if (alreadyAuth) {
+    unlockApp();
+  } else {
+    setTimeout(() => lockInput.focus(), 200);
+  }
+</script>
+</body>
+</html>
